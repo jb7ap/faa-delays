@@ -1,0 +1,8 @@
+"id","ident","type","name","latitude_deg","longitude_deg","elevation_ft","continent","iso_country","iso_region","municipality","scheduled_service","icao_code","iata_code","gps_code","local_code","home_link","wikipedia_link","keywords"
+3731,"KPHL","large_airport","Philadelphia International Airport",39.87189865112305,-75.24109649658203,36,"NA","US","US-PA","Philadelphia","yes","KPHL","PHL","KPHL","PHL","","",""
+3392,"CYUL","large_airport","Montréal / Pierre Elliott Trudeau International Airport",45.4706001282,-73.7407989502,118,"NA","CA","CA-QC","Montréal","yes","CYUL","YUL","CYUL","","","",""
+4001,"KTEB","medium_airport","Teterboro Airport",40.85010147,-74.06079865,9,"NA","US","US-NJ","Teterboro","no","KTEB","TEB","KTEB","TEB","","",""
+9999,"00A","heliport","Total RF Heliport",40.070985,-74.933689,11,"NA","US","US-PA","Bensalem","no","","","","00A","","",""
+5000,"KXYZ","small_airport","Smith, Jones & Sons Field",35.1,-90.2,100,"NA","US","US-TN","Memphis","no","","","KXYZ","XYZ","","",""
+5001,"KXYZ2","small_airport","Duplicate Small Field",36.0,-91.0,100,"NA","US","US-AR","Somewhere","no","","","","XYZ","","",""
+6000,"KBAD","small_airport","No Coordinates Field",,,0,"NA","US","US-TX","Nowhere","no","","","","BAD","","",""

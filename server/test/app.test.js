@@ -47,6 +47,19 @@ describe("API", () => {
     await request(app).get("/api/delays?minSeverity=nope").expect(400);
   });
 
+  it("adds airport details to each event when the code is known", async () => {
+    const store = createMemoryStore();
+    await store.saveSnapshot(parseFaaXml(xml));
+    const known = { PHL: { code: "PHL", name: "Philadelphia International Airport", lat: 39.87, lon: -75.24 } };
+    const withLookup = createApp({ store, lookupAirport: (code) => known[code] ?? null });
+
+    const res = await request(withLookup).get("/api/delays?type=ground_stop").expect(200);
+    const phl = res.body.events.find((e) => e.airportCode === "PHL");
+    const teb = res.body.events.find((e) => e.airportCode === "TEB");
+    expect(phl.airport.name).toMatch(/Philadelphia/);
+    expect(teb.airport).toBeNull();
+  });
+
   it("returns airport history and validates codes", async () => {
     const ok = await request(app).get("/api/airports/phl/history").expect(200);
     expect(ok.body.code).toBe("PHL");

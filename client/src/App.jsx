@@ -1,6 +1,8 @@
 import { useState } from "react";
 import DelayList from "./DelayList.jsx";
 import { useDelays } from "./useDelays.js";
+import DelayMap from "./DelayMap.jsx";
+import { groupByAirport } from "./groupByAirport.js";
 
 export default function App() {
   const [type, setType] = useState("");
@@ -40,6 +42,7 @@ export default function App() {
           <p className="meta">
             {data.count} active · FAA update: {data.updatedAt ?? "unknown"}
           </p>
+          <DelayMap groups={groupByAirport(data.events)} />
           <DelayList events={data.events} />
         </>
       )}

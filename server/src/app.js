@@ -4,7 +4,7 @@ import express from "express";
 const TYPES = new Set(["ground_stop", "ground_delay", "delay", "closure"]);
 const SEVERITIES = ["minor", "moderate", "major", "severe"];
 
-export function createApp({ store }) {
+export function createApp({ store, lookupAirport = () => null }) {
   const app = express();
   app.use(cors());
 
@@ -20,7 +20,8 @@ export function createApp({ store }) {
       const { updatedAt, events } = await store.getCurrent();
       const floor = minSeverity ? SEVERITIES.indexOf(minSeverity) : 0;
       const filtered = events.filter((e) => (!type || e.type === type) && SEVERITIES.indexOf(e.severity) >= floor);
-      res.json({ updatedAt, count: filtered.length, events: filtered });
+      const withAirports = filtered.map((e) => ({ ...e, airport: lookupAirport(e.airportCode) }));
+      res.json({ updatedAt, count: withAirports.length, events: withAirports });
     } catch (err) { next(err); }
   });
 

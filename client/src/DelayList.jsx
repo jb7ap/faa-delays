@@ -1,3 +1,5 @@
+import { groupByAirport } from "./groupByAirport.js";
+
 const TYPE_LABELS = { ground_stop: "Ground stop", ground_delay: "Ground delay", delay: "Delay", closure: "Closure" };
 
 function detail(e) {
@@ -9,15 +11,23 @@ function detail(e) {
 
 export default function DelayList({ events }) {
   if (events.length === 0) return <p>No delays match these filters.</p>;
+  const groups = groupByAirport(events);
   return (
-    <ul className="delays">
-      {events.map((e, i) => (
-        <li key={`${e.airportCode}-${e.type}-${i}`} className={`sev-${e.severity}`}>
-          <strong>{e.airportCode}</strong>
-          <span>{TYPE_LABELS[e.type]}</span>
-          <span className="badge">{e.severity}</span>
-          <span>{e.reason}</span>
-          <span className="detail">{detail(e)}</span>
+    <ul className="airports">
+      {groups.map((g) => (
+        <li key={g.airportCode} className={`airport sev-${g.severity}`}>
+          <h2>{g.airportCode}</h2>
+          {g.airport && <p className="airport-name">{g.airport.name}</p>}
+          <ul className="events">
+            {g.events.map((e, i) => (
+              <li key={`${e.type}-${i}`}>
+                <span>{TYPE_LABELS[e.type]}</span>
+                <span className="badge">{e.severity}</span>
+                <span>{e.reason}</span>
+                <span className="detail">{detail(e)}</span>
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ul>
