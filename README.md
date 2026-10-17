@@ -1,0 +1,42 @@
+# FAA Airport Delays
+
+A full-stack app that polls the FAA's public airport status feed, normalizes it into typed events, and shows active ground stops, ground delays, arrival/departure delays, and closures with filtering.
+
+**Stack:** React (Vite) · Node.js/Express · Vitest · Testing Library · Supertest · GitHub Actions
+
+![Screenshot](docs/screenshot.png)
+
+## Run it
+
+```bash
+# terminal 1: API on http://localhost:3001
+cd server && npm install && npm run dev
+
+# terminal 2: UI on http://localhost:5173
+cd client && npm install && npm run dev
+```
+
+## Tests
+```bash
+cd server && npm test
+cd client && npm test
+```
+
+## How it works
+- `server/src/parseFaaXml.js` parses the FAA XML feed into normalized events with a derived severity.
+- `server/src/poller.js` fetches the feed every minute. A failed poll keeps serving the last good data, and it checks `res.ok` because `fetch` doesn't reject on 4xx/5xx.
+- `server/src/app.js` exposes `GET /api/delays?type=&minSeverity=` and `GET /api/airports/:code/history` with input validation.
+- The store is injected, so the API tests run without a database.
+- `client/src/useDelays.js` polls the API and handles loading, errors, and request cleanup.
+
+## Design decisions
+- **Validated against real FAA data.** My first assumptions about the feed were wrong: reason strings aren't `CODE:Label`, and closures are NOTAM text. Many are partial (general aviation only, or daily windows), so they're flagged as partial instead of "severe."
+- **Ground delays are graded by average delay**, not maximum, so a 44-minute average and a 101-minute average aren't both "major."
+- **Polling with a cached snapshot**, so the UI doesn't depend on FAA uptime.
+
+## Roadmap
+- [ ] TypeScript
+- [ ] Group events by airport
+- [ ] Airport names and map view
+- [ ] Postgres store
+- [ ] End-to-end test
