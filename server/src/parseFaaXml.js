@@ -67,11 +67,30 @@ export function parseFaaXml(xml) {
         }
         for (const n of listFrom(dt, "Airport_Closure_List", "Airport")) {
             const partial = isPartialClosure(n.Reason);
-            events.push({ ...base("closure", n), partial, start: n.Start ?? null, reopen: n.Reopen ?? null, severity: partial ? "minor" : "severe" });
+            events.push({
+              ...base("closure", n),
+              reason: summarizeClosure(n.Reason),
+              rawReason: String(n.Reason ?? "").trim(),
+              partial,
+              start: n.Start ?? null,
+              reopen: n.Reopen ?? null,
+              severity: partial ? "minor" : "severe",
+            });
         }
     }
     return { updatedAt: root.Update_Time ?? null, events };
 }
+
+/** Turn raw NOTAM text into something readable: "CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR" */
+export function summarizeClosure(raw) {
+    return String(raw ?? "")
+      .replace(/&#x[0-9a-f]+;|&#\d+;/gi, " ")           // numeric character references like &#xd;
+      .replace(/\s*\d{10}-\d{10}\s*$/, "")               // trailing YYMMDDhhmm-YYMMDDhhmm range
+      .replace(/^!\S+\s+\d+\/\d+\s+\S+\s+(?:AD\s+AP\s+)?/, "") // "!SAN 10/004 SAN AD AP "
+      .replace(/\b\d{3}-\d{3}-\d{4}\b/g, "")             // phone numbers
+      .replace(/\s+/g, " ")
+      .trim();
+  }
 
 
 

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { isPartialClosure, parseDurationMinutes, parseFaaXml, severityFor } from "../src/parseFaaXml.js";
+import { isPartialClosure, parseDurationMinutes, parseFaaXml, severityFor, summarizeClosure } from "../src/parseFaaXml.js";
 
 const xml = readFileSync(new URL("./fixtures/real-sample.xml", import.meta.url), "utf8");
 
@@ -86,5 +86,25 @@ describe("parseFaaXml (real FAA snapshot)", () => {
 
   it("rejects non-FAA documents", () => {
     expect(() => parseFaaXml("<html></html>")).toThrow(/FAA/);
+  });
+
+  describe("summarizeClosure", () => {
+    it("strips the NOTAM header, date range, and phone numbers", () => {
+      expect(
+        summarizeClosure("!SAN 10/004 SAN AD AP CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR 619-298-7704 2610011633-2701010800"),
+      ).toBe("CLSD TO NON SKED TRANSIENT GA ACFT EXC PPR");
+    });
+  
+    it("removes numeric character references", () => {
+      expect(summarizeClosure("!JAC 10/141 JAC AD AP CLSD EXC 1HR &#xd;PPR 2610170354-2610171200")).toBe("CLSD EXC 1HR PPR");
+    });
+  
+    it("keeps the daily window", () => {
+      expect(summarizeClosure("!SNA 10/016 SNA AD AP CLSD DLY 0630-1315 2610130630-2610171315")).toBe("CLSD DLY 0630-1315");
+    });
+  
+    it("leaves unexpected text alone", () => {
+      expect(summarizeClosure("something unexpected")).toBe("something unexpected");
+    });
   });
 });
