@@ -1,8 +1,8 @@
 import cors from "cors";
 import express from "express";
+import { SEVERITIES } from "./severity.js";
 
 const TYPES = new Set(["ground_stop", "ground_delay", "delay", "closure"]);
-const SEVERITIES = ["minor", "moderate", "major", "severe"];
 
 export function createApp({ store, lookupAirport = () => null }) {
   const app = express();

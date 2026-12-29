@@ -2,7 +2,7 @@
 
 A full-stack app that polls the FAA's public airport status feed, normalizes it into typed events, and shows active ground stops, ground delays, arrival/departure delays, and closures with filtering.
 
-**Stack:** React (Vite) · Node.js/Express · Vitest · Testing Library · Supertest · GitHub Actions
+**Stack:** React (Vite) · Node.js/Express · Postgres · Vitest · Testing Library · Supertest · GitHub Actions
 
 ![Screenshot](docs/screenshot.png)
 
@@ -16,17 +16,31 @@ cd server && npm install && npm run dev
 cd client && npm install && npm run dev
 ```
 
+By default the server keeps everything in memory. To keep history across restarts, point it at Postgres; it creates its tables on startup:
+
+```bash
+docker compose up -d
+cd server && DATABASE_URL=postgres://postgres:postgres@localhost:5432/faa_delays npm run dev
+```
+
 ## Tests
 ```bash
 cd server && npm test
 cd client && npm test
 ```
 
+The Postgres tests are skipped unless `TEST_DATABASE_URL` is set. CI always runs them. They work in a temporary schema, so they can share the development database:
+
+```bash
+cd server && TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/faa_delays npm test
+```
+
 ## How it works
 - `server/src/parseFaaXml.js` parses the FAA XML feed into normalized events with a derived severity.
 - `server/src/poller.js` fetches the feed every minute. A failed poll keeps serving the last good data, and it checks `res.ok` because `fetch` doesn't reject on 4xx/5xx.
 - `server/src/app.js` exposes `GET /api/delays?type=&minSeverity=` and `GET /api/airports/:code/history` with input validation.
-- The store is injected, so the API tests run without a database.
+- The store is injected, so the API tests run without a database. `memoryStore.js` and `postgresStore.js` pass the same test suite.
+- `server/src/episodes.js` turns repeated polls into history: one entry per continuous event, with its start, end, worst severity, and longest delay.
 - `client/src/useDelays.js` polls the API and handles loading, errors, and request cleanup.
 
 ## Design decisions
@@ -38,5 +52,5 @@ cd client && npm test
 - [ ] TypeScript
 - [ ] Group events by airport
 - [ ] Airport names and map view
-- [ ] Postgres store
+- [x] Postgres store
 - [ ] End-to-end test
