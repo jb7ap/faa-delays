@@ -20,7 +20,12 @@ cd client && npm install && npm run dev
 ```bash
 cd server && npm test
 cd client && npm test
+
+# browser tests (Playwright); install both packages first
+cd client && npx playwright install chromium && npm run test:e2e
 ```
+
+The browser tests run the real API against a saved FAA snapshot, so results don't depend on live delays.
 
 ## How it works
 - `server/src/parseFaaXml.js` parses the FAA XML feed into normalized events with a derived severity.
@@ -39,4 +44,4 @@ cd client && npm test
 - [ ] Group events by airport
 - [ ] Airport names and map view
 - [ ] Postgres store
-- [ ] End-to-end test
+- [x] End-to-end test
