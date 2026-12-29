@@ -37,8 +37,9 @@ function listFrom(dt, listKey, itemKey) {
     return Array.isArray(items) ? items : items ? [items] : [];
 }
 
+/** "CLSD TO <group>" only closes the airport to that group, unless the group is ALL. */
 export function isPartialClosure(reason) {
-    return /\b(DLY|TRANSIENT|NON SKED|EXC)\b/.test(reason ?? "");
+    return /\b(DLY|TRANSIENT|NON SKED|EXC|CLSD TO (?!ALL\b))\b/.test(reason ?? "");
 }
 
 export function parseFaaXml(xml) {

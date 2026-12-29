@@ -27,7 +27,12 @@ cd server && DATABASE_URL=postgres://postgres:postgres@localhost:5432/faa_delays
 ```bash
 cd server && npm test
 cd client && npm test
+
+# browser tests (Playwright); install both packages first
+cd client && npx playwright install chromium && npm run test:e2e
 ```
+
+The browser tests run the real API against a saved FAA snapshot, so results don't depend on live delays.
 
 The Postgres tests are skipped unless `TEST_DATABASE_URL` is set. CI always runs them. They work in a temporary schema, so they can share the development database:
 
@@ -53,4 +58,4 @@ cd server && TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/faa_d
 - [ ] Group events by airport
 - [ ] Airport names and map view
 - [x] Postgres store
-- [ ] End-to-end test
+- [x] End-to-end test
