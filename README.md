@@ -62,7 +62,7 @@ cd server && TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/faa_d
 
 ## Roadmap
 - [ ] TypeScript
-- [ ] Group events by airport
-- [ ] Airport names and map view
+- [x] Group events by airport
+- [x] Airport names and map view
 - [x] Postgres store
 - [x] End-to-end test
