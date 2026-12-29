@@ -38,8 +38,15 @@ describe("isPartialClosure", () => {
     expect(isPartialClosure("!SNA AD AP CLSD DLY 0630-1315")).toBe(true);
   });
 
+  it("detects closures to specific aircraft", () => {
+    expect(isPartialClosure("!HNL 11/428 HNL AD AP CLSD TO F-35 VTOL 2611261248-2712291800")).toBe(true);
+    expect(isPartialClosure("!HNL 11/427 HNL AD AP CLSD TO V-22 VTOL 2611261248-2712291800")).toBe(true);
+  });
+
   it("treats a plain closure as full", () => {
     expect(isPartialClosure("!XYZ 10/001 XYZ AD AP CLSD")).toBe(false);
+    expect(isPartialClosure("!XYZ 10/001 XYZ AD AP CLSD 2610011633-2701010800")).toBe(false);
+    expect(isPartialClosure("!XYZ 10/001 XYZ AD AP CLSD TO ALL ACFT")).toBe(false);
   });
 });
 
