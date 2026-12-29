@@ -5,3 +5,24 @@
 .events li { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 .map { height: 22rem; border-radius: 6px; margin-bottom: 1rem; }
 .airport-name { margin: 0 0 0.4rem; opacity: 0.7; font-size: 0.9rem; }
+nav { display: flex; gap: 1rem; margin-bottom: 1rem; }
+nav a[aria-current="page"] { font-weight: 600; text-decoration: none; color: inherit; }
+.network-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr); gap: 1rem; align-items: start; }
+.network { width: 100%; height: auto; border: 1px solid #8884; border-radius: 6px; }
+.node { cursor: pointer; touch-action: none; outline: none; }
+.node-hit { fill: transparent; }
+.node-dot { stroke: Canvas; stroke-width: 2; }
+.node text { font: 600 11px system-ui, sans-serif; text-anchor: middle; fill: CanvasText; paint-order: stroke; stroke: Canvas; stroke-width: 3px; user-select: none; }
+.node:hover .node-dot, .node:focus-visible .node-dot, .node[aria-pressed="true"] .node-dot { stroke: CanvasText; }
+.node:focus-visible .node-dot { stroke-width: 4; }
+.node-dimmed { opacity: 0.15; pointer-events: none; }
+.legend { list-style: none; padding: 0; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.legend li { display: flex; align-items: center; gap: 0.25rem; }
+@media (max-width: 45rem) { .network-layout { grid-template-columns: minmax(0, 1fr); } }
+.network-map { height: 40rem; max-height: 80vh; border-radius: 6px; }
+.muted-tiles { filter: grayscale(0.7) opacity(0.65); }
+.map-dot { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+.map-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); pointer-events: none; color: #111; font: 600 11px system-ui, sans-serif; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }
+.map-node:hover .map-dot, .map-node:focus-visible .map-dot, .map-node[aria-pressed="true"] .map-dot { box-shadow: 0 0 0 1.5px #fff, 0 0 0 4px #111; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.filters label { display: flex; align-items: center; gap: 0.4rem; }

@@ -4,5 +4,5 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   plugins: [react()],
   server: { proxy: { "/api": process.env.API_URL ?? "http://localhost:3001" } },
-  test: { include: ["src/**/*.test.{js,jsx}"], environment: "jsdom", setupFiles: ["./src/setupTests.js"] },
+  test: { include: ["{src,scripts}/**/*.test.{js,jsx}"], environment: "jsdom", setupFiles: ["./src/setupTests.js"] },
 });
