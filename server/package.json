@@ -18,7 +18,8 @@
     "cors": "^2.8.6",
     "csv-parse": "^7.0.3",
     "express": "^5.3.0",
-    "fast-xml-parser": "^5.11.2"
+    "fast-xml-parser": "^5.11.2",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "supertest": "^7.3.1",
